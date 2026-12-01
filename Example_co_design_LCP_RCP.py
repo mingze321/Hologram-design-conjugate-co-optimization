@@ -226,7 +226,7 @@ def main():
     loss_fn = make_loss_fn(target_x, target_y, static_arrays)
     value_and_grad = jax.jit(jax.value_and_grad(loss_fn, has_aux=True))
 
-    optimizer = optax.adam(learning_rate=0.05)
+    optimizer = optax.adam(learning_rate=0.5)
     opt_state = optimizer.init(filter1_phase_x)
 
     @jax.jit
